@@ -1,0 +1,18 @@
+{
+  "name": "simxr-tools",
+  "owner": {
+    "name": "SIM XR",
+    "url": "https://simxr.tech"
+  },
+  "metadata": {
+    "description": "Tools from SIM XR for running VR teleoperation on cloud GPUs."
+  },
+  "plugins": [
+    {
+      "name": "xr-teleop-doctor",
+      "source": "./",
+      "description": "Diagnose and preflight VR headset teleoperation against NVIDIA Isaac Lab and CloudXR on a cloud GPU.",
+      "category": "development"
+    }
+  ]
+}

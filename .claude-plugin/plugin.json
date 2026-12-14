@@ -1,0 +1,24 @@
+{
+  "name": "xr-teleop-doctor",
+  "version": "0.2.0",
+  "description": "Diagnose and preflight VR headset teleoperation against NVIDIA Isaac Lab (OVXR, Isaac Capture, CloudXR) on a cloud GPU: read-only server check, network probe from the headset's side, and a symptom table reproduced on a live cloud server.",
+  "author": {
+    "name": "SIM XR",
+    "url": "https://simxr.tech"
+  },
+  "homepage": "https://github.com/mikhailkats/xr-teleop-doctor",
+  "repository": "https://github.com/mikhailkats/xr-teleop-doctor",
+  "license": "MIT",
+  "keywords": [
+    "isaac-lab",
+    "isaac-capture",
+    "cloudxr",
+    "ovxr",
+    "teleoperation",
+    "vr",
+    "meta-quest",
+    "robotics",
+    "physical-ai",
+    "troubleshooting"
+  ]
+}
