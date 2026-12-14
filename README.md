@@ -3,12 +3,18 @@
 Two agent skills for one specific problem: a VR headset that will not connect to, or shows
 nothing from, an NVIDIA Isaac Lab teleoperation session running on a cloud GPU.
 
-NVIDIA's guides get you from zero to a working session when the headset and the workstation share
-a router. Move the workstation to a cloud region and the session fails in a way those guides do
-not mention: the client signs in, waits sixteen seconds and reports that its connectivity checks
-got no response. The server looks healthy, the ports are open, and restarting changes nothing.
-The cause is that a cloud instance advertises only its private addresses for video. These skills
-give a coding agent a way to find that, and the other usual suspects, before restarting anything.
+The Isaac Lab and Isaac Capture guides get you from zero to a working session when the headset and
+the workstation share a router. Move the workstation to a cloud region, follow the same steps, and
+the client signs in, waits sixteen seconds and reports that its connectivity checks got no
+response. The server looks healthy, the ports are open, and restarting changes nothing. The cause
+is that a cloud instance advertises only its private addresses for video.
+
+NVIDIA does document this case, in the CloudXR SDK's
+[network setup page](https://docs.nvidia.com/cloudxr-sdk/latest/requirement/network_setup.html) (sections on NAT and on STUN for cloud deployments), in terms of
+runtime properties. What this repository adds is the Isaac Lab side of it: what the failure looks
+like in the client and in the logs, the two lines in the CloudXR env file that fixed it in our run,
+and a script that shows which addresses the server offered. These skills give a coding agent a way
+to find that, and the other usual suspects, before restarting anything.
 
 Everything here was reproduced on a live cloud server on 2026-12-14, on the current stack: Isaac
 Lab `main`, the OVXR path, Isaac Capture 1.7.135 and CloudXR runtime 6.4.1. Older releases are

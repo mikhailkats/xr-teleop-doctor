@@ -17,7 +17,7 @@ compatibility: >
   Needs ssh access to the Linux GPU server and Python 3.8+ on a machine on the headset's network.
   Scripts are read-only and use only bash and the Python standard library.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   verified-live: "2026-12-14: Isaac Lab main (c208a4dd), Isaac Capture 1.7.135, CloudXR runtime 6.4.1, OVXR 0.2.0, AWS L40S, Ubuntu, NVIDIA web client 1.7 with Quest 3 emulation"
 ---
 
@@ -159,6 +159,13 @@ Both lines are needed. With the address alone the runtime logs
 `Using public endpoint: <address> with fixed media port 0` and still offers only private
 addresses **[live]**. After the change the runtime log shows `endpointIP: <address>` and
 `mediaPort: 47998`, and the proxy log shows the public address among the offered candidates.
+
+NVIDIA documents this case for the CloudXR SDK, not for Isaac Lab: the network setup page
+(https://docs.nvidia.com/cloudxr-sdk/latest/requirement/network_setup.html) names the runtime properties `endpoint-ip` and `media-port` for a runtime behind NAT, and
+a STUN server (`stun-server-ip`) for cloud deployments **[docs]**. The STUN route was not tried
+here. The same page says a client-side `mediaAddress` requires ICE to be disabled on the runtime;
+in our run the URL parameters worked with ICE on **[live]**, so treat them as a quick test and
+the server-side lines as the fix.
 
 The public address of a cloud instance changes after stop/start unless it is reserved. The env file
 then points at a dead address: use a reserved address, or regenerate the file at boot.

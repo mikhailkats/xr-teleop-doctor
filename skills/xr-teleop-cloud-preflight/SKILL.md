@@ -15,13 +15,14 @@ license: MIT
 compatibility: >
   Linux x86-64 GPU server reachable by ssh. Cloud CLI access (for example aws) helps but is optional.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   verified-live: "2026-12-14: Isaac Lab main (c208a4dd), Isaac Capture 1.7.135, CloudXR runtime 6.4.1, OVXR 0.2.0, AWS L40S"
 ---
 
 # XR teleop cloud preflight
 
-NVIDIA's guides assume the headset and the workstation share a room and a router. Put the
+The Isaac Lab and Isaac Capture guides assume the headset and the workstation share a room and a
+router (the CloudXR SDK documentation has a separate network setup page for NAT and cloud). Put the
 workstation in a cloud region and the operator at home, and four new things can break: the address
 the server advertises for video, the cloud firewall, UDP across the internet, and nobody near the
 machine to look at its screen. This skill covers those. It does not repeat the install steps,
@@ -118,8 +119,10 @@ on every stop and start.
 
 ## 4. Make the server advertise its public address
 
-This is the step the workstation guides do not have, and without it a remote client never gets
-video **[live]**. A cloud instance does not see its public address on any interface, so the
+This is the step the Isaac Lab and Isaac Capture guides do not have, and without it a remote
+client never gets video **[live]**. NVIDIA describes the same need in the CloudXR SDK network
+setup page (https://docs.nvidia.com/cloudxr-sdk/latest/requirement/network_setup.html) as the runtime properties `endpoint-ip` and `media-port`, with a STUN server as
+the alternative for cloud deployments **[docs]**; the env-file form below is the one we ran. A cloud instance does not see its public address on any interface, so the
 CloudXR runtime offers the client only private addresses. The client signs in, waits 16 seconds
 and reports that its connectivity checks got no response (error 0xC0F22226).
 
@@ -134,7 +137,9 @@ printf 'NV_CXR_ENDPOINT_IP=%s\nNV_CXR_MEDIA_PORT=47998\n' "<public address>" >> 
 
 Both lines are required; the address without the port changes nothing. If you cannot change the
 server, the web client accepts the same information in its URL:
-`...&mediaAddress=<public address>&mediaPort=47998`.
+`...&mediaAddress=<public address>&mediaPort=47998`. That worked in our run with ICE left on;
+NVIDIA's page says a client-side media address needs ICE disabled on the runtime, so prefer the
+server-side lines and treat the URL form as a quick test.
 
 ## 5. Start the session and wait for the ready lines
 

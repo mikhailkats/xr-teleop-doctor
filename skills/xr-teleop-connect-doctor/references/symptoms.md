@@ -189,5 +189,9 @@ and no manipulation; treat it as an order of magnitude, not a benchmark.
 - A physical Quest, Pico or Apple Vision Pro. Vision Pro rows come from NVIDIA's documentation.
 - Home Wi-Fi conditions: packet loss, guest networks, VPNs, carrier-grade NAT on the operator side.
 - A TURN relay, which the client's error text suggests when no direct path exists.
+- A STUN server on the runtime, which NVIDIA's CloudXR SDK network setup page gives as the route
+  for cloud deployments (https://docs.nvidia.com/cloudxr-sdk/latest/requirement/network_setup.html). We used a fixed public endpoint instead.
+- Why the client-side `mediaAddress` parameter worked while the runtime had ICE enabled, when the
+  same page says it needs ICE disabled.
 - Recording (`isaaclab teleop record`), Docker installs, multi-GPU hosts.
 - Any release other than the one listed at the top.
